@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tiennp: Frontend Craft &amp; Interactive Playground</title>
+  <meta name="description" content="A playful static portfolio showcasing frontend engineering, spring physics, GPU-friendly motion, bilingual interfaces, and Cloudflare edge delivery.">
+  <meta name="theme-color" content="#F7F7F2" id="meta-theme-color">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tiennp.pages.dev/">
+  <meta property="og:title" content="tiennp: Frontend Craft &amp; Interactive Playground">
+  <meta property="og:description" content="Playful frontend engineering, tactile motion experiments, bilingual UX, and edge-fast static web delivery.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('tiennp-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0F1115' : '#F7F7F2');
+        var savedLang = localStorage.getItem('tiennp-lang');
+        if (savedLang === 'vi' || savedLang === 'en') {
+          document.documentElement.setAttribute('lang', savedLang);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
+
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand-wordmark" href="#top" aria-label="tiennp home">
+        <span>tiennp</span><span class="brand-dot" aria-hidden="true">.</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#lab" data-i18n="navLab">Playground</a>
+        <a class="nav-link" href="#craft" data-i18n="navCraft">Process</a>
+        <a class="nav-link" href="#stack" data-i18n="navStack">Stack</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="segmented-mini" role="group" aria-label="Language switcher">
+          <button type="button" class="seg-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="seg-btn" data-lang-btn="vi" aria-pressed="false">VI</button>
+        </div>
+
+        <button
+          type="button"
+          class="theme-switch"
+          id="theme-toggle"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle dark mode"
+        >
+          <span class="theme-switch-track" aria-hidden="true">
+            <span class="theme-switch-thumb">
+              <svg class="icon-sun" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="3.6" fill="currentColor"/>
+                <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 20 20" fill="none">
+                <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z" fill="currentColor"/>
+              </svg>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-line">
+            <span data-i18n="heroWord1">Playful</span>
+            <button type="button" class="hero-token" id="hero-token" aria-label="Spin kinetic emblem">
+              <svg viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                <rect x="6" y="6" width="76" height="76" rx="26" class="token-bg"/>
+                <path d="M44 19 50.8 37.2 69 44 50.8 50.8 44 69 37.2 50.8 19 44 37.2 37.2Z" class="token-star"/>
+                <circle cx="44" cy="44" r="6" class="token-core"/>
+              </svg>
+            </button>
+            <span data-i18n="heroWord2">interfaces</span>
+          </span>
+          <span class="hero-line" data-i18n="heroLine2">built to move fast</span>
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          Interactive frontend craft, crisp TypeScript systems, and smooth edge delivery engineered to feel snappy on every screen.
+        </p>
+
+        <div class="hero-action">
+          <a class="cta-primary" href="#lab" id="hero-cta" data-i18n="heroCta">Open the playground</a>
+        </div>
+      </div>
+
+      <div class="container hero-stage-wrap">
+        <div class="toybox-stage" id="toybox-stage">
+          <canvas id="hero-canvas" aria-label="Interactive physics canvas with draggable frontend blocks"></canvas>
+          <p class="stage-caption" data-i18n="toyboxHint">Drag, toss, or tap the blocks inside the canvas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lab-section" id="lab">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-heading" data-i18n="labHeading">Hands-on motion experiments</h2>
+          <p class="section-copy" data-i18n="labCopy">
+            Test four GPU-friendly interaction techniques running in plain HTML, CSS, and vanilla JavaScript with zero runtime frameworks.
+          </p>
+        </div>
+
+        <div class="lab-tablist" role="tablist" aria-label="Frontend experiments">
+          <button type="button" class="lab-tab" role="tab" id="tab-spring" aria-controls="panel-spring" aria-selected="true" data-lab-tab="spring" data-i18n="tabSpring">Spring physics</button>
+          <button type="button" class="lab-tab" role="tab" id="tab-magnetic" aria-controls="panel-magnetic" aria-selected="false" data-lab-tab="magnetic" tabindex="-1" data-i18n="tabMagnetic">Magnetic field</button>
+          <button type="button" class="lab-tab" role="tab" id="tab-tilt" aria-controls="panel-tilt" aria-selected="false" data-lab-tab="tilt" tabindex="-1" data-i18n="tabTilt">Spatial tilt</button>
+          <button type="button" class="lab-tab" role="tab" id="tab-ribbon" aria-controls="panel-ribbon" aria-selected="false" data-lab-tab="ribbon" tabindex="-1" data-i18n="tabRibbon">Velocity ribbon</button>
+        </div>
+
+        <div class="lab-panel" role="tabpanel" id="panel-spring" aria-labelledby="tab-spring" data-lab-panel="spring">
+          <div class="spring-layout">
+            <div class="spring-arena" id="spring-arena">
+              <svg class="spring-curve-svg" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="160" x2="600" y2="160" class="spring-axis"/>
+                <line x1="300" y1="0" x2="300" y2="320" class="spring-axis"/>
+                <path id="spring-trail" class="spring-trail" d="M 300 160 L 300 160"/>
+              </svg>
+              <button type="button" class="spring-puck" id="spring-puck" aria-label="Draggable spring puck">
+                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <path d="M9 14h10M14 9v10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <p class="arena-note" data-i18n="springHint">Pull the handle anywhere and release to watch it snap back.</p>
+            </div>
+
+            <div class="spring-controls">
+              <div class="control-row">
+                <div class="control-label-row">
+                  <label for="stiffness-range" data-i18n="springStiffness">Stiffness</label>
+                  <output id="stiffness-out" for="stiffness-range" class="tabular">240</output>
+                </div>
+                <input id="stiffness-range" type="range" min="60" max="500" step="10" value="240">
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-row">
+                  <label for="damping-range" data-i18n="springDamping">Damping</label>
+                  <output id="damping-out" for="damping-range" class="tabular">18</output>
+                </div>
+                <input id="damping-range" type="range" min="4" max="42" step="1" value="18">
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-row">
+                  <label for="mass-range" data-i18n="springMass">Mass</label>
+                  <output id="mass-out" for="mass-range" class="tabular">1.0</output>
+                </div>
+                <input id="mass-range" type="range" min="0.5" max="3.0" step="0.1" value="1.0">
+              </div>
+
+              <div class="spring-readouts">
+                <div class="readout-item">
+                  <span class="readout-label" data-i18n="springDisplacement">Offset</span>
+                  <strong class="readout-value tabular" id="spring-offset-out">0 px</strong>
+                </div>
+                <div class="readout-item">
+                  <span class="readout-label" data-i18n="springSpeed">Velocity</span>
+                  <strong class="readout-value tabular" id="spring-speed-out">0 px/s</strong>
+                </div>
+              </div>
+
+              <div class="spring-curve-preview">
+                <svg viewBox="0 0 280 86" class="curve-chart" aria-label="Step response preview">
+                  <line x1="0" y1="30" x2="280" y2="30" class="curve-target"/>
+                  <path id="step-response-path" class="curve-path" d="M 0 78 L 280 30"/>
+                </svg>
+                <p class="field-note" data-i18n="springCurveLabel">Predicted response curve for the current spring parameters.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-panel" role="tabpanel" id="panel-magnetic" aria-labelledby="tab-magnetic" data-lab-panel="magnetic" hidden>
+          <div class="magnetic-stage" id="magnetic-stage">
+          <canvas id="magnetic-canvas" aria-label="Interactive magnetic vector field"></canvas>
+          <p class="stage-caption" data-i18n="magneticHint">Glide across the grid to bend every vector. Click or tap to emit a wave.</p>
+          </div>
+        </div>
+
+        <div class="lab-panel" role="tabpanel" id="panel-tilt" aria-labelledby="tab-tilt" data-lab-panel="tilt" hidden>
+          <div class="tilt-stage" id="tilt-stage">
+            <div class="tilt-plane" id="tilt-plane">
+              <div class="tilt-sheen" id="tilt-sheen" aria-hidden="true"></div>
+              <div class="tilt-layer tilt-grid" aria-hidden="true"></div>
+              <div class="tilt-layer tilt-shape-a" aria-hidden="true"></div>
+              <div class="tilt-layer tilt-shape-b" aria-hidden="true"></div>
+              <div class="tilt-layer tilt-copy">
+                <h3 class="tilt-title" data-i18n="tiltCardTitle">Depth from pure transforms</h3>
+                <p class="tilt-desc" data-i18n="tiltCardBody">Layered Z translation, specular sheen, and clamped pointer rotation stay locked at sixty frames without extra paint work.</p>
+                <p class="tilt-coords tabular" id="tilt-coords">X 0.0 deg / Y 0.0 deg</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-panel" role="tabpanel" id="panel-ribbon" aria-labelledby="tab-ribbon" data-lab-panel="ribbon" hidden>
+          <div class="ribbon-stage" id="ribbon-stage">
+            <svg viewBox="0 0 1100 320" class="ribbon-svg" role="img" aria-label="Curved typographic ribbon reacting to pointer velocity">
+              <defs>
+                <path id="wave-ribbon-path" d="M -220 190 C 60 60, 290 280, 560 155 C 830 30, 1060 250, 1340 120"/>
+              </defs>
+              <path d="M -220 190 C 60 60, 290 280, 560 155 C 830 30, 1060 250, 1340 120" class="ribbon-track" fill="none"/>
+              <text class="ribbon-text">
+                <textPath id="ribbon-textpath" href="#wave-ribbon-path" startOffset="0%" data-i18n="ribbonPhrase">
+                  Crisp motion  *  Accessible UI  *  TypeScript craft  *  Cloudflare edge  *  Crisp motion  *  Accessible UI  *  TypeScript craft  *  Cloudflare edge  *
+                </textPath>
+              </text>
+            </svg>
+            <div class="ribbon-footer">
+              <p class="field-note" data-i18n="ribbonHint">Sweep your pointer left or right, or scroll past, to push the typography faster.</p>
+              <p class="readout-value tabular" id="ribbon-speed-out">1.0x</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section craft-section" id="craft">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-heading" data-i18n="craftHeading">From raw markup to global speed</h2>
+          <p class="section-copy" data-i18n="craftCopy">
+            Every interface passes through four deliberate stages. Select a step or scroll through to inspect how the preview transforms.
+          </p>
+        </div>
+
+        <div class="craft-layout">
+          <ol class="craft-steps" id="craft-steps">
+            <li class="craft-step is-active" data-phase-item="structure">
+              <button type="button" class="craft-step-btn" data-phase-btn="structure" aria-pressed="true">
+                <span class="craft-step-title" data-i18n="phase1Title">Semantic structure</span>
+                <span class="craft-step-body" data-i18n="phase1Body">Keyboard navigation, accessible landmarks, and clean document flow come before visual polish.</span>
+              </button>
+            </li>
+            <li class="craft-step" data-phase-item="type">
+              <button type="button" class="craft-step-btn" data-phase-btn="type" aria-pressed="false">
+                <span class="craft-step-title" data-i18n="phase2Title">Clear bilingual typography</span>
+                <span class="craft-step-body" data-i18n="phase2Body">Balanced display and body type tuned for both English rhythm and crisp Vietnamese diacritics.</span>
+              </button>
+            </li>
+            <li class="craft-step" data-phase-item="motion">
+              <button type="button" class="craft-step-btn" data-phase-btn="motion" aria-pressed="false">
+                <span class="craft-step-title" data-i18n="phase3Title">Purposeful GPU motion</span>
+                <span class="craft-step-body" data-i18n="phase3Body">Only transform, opacity, and clip-path animate, pausing automatically when off-screen or reduced motion is preferred.</span>
+              </button>
+            </li>
+            <li class="craft-step" data-phase-item="edge">
+              <button type="button" class="craft-step-btn" data-phase-btn="edge" aria-pressed="false">
+                <span class="craft-step-title" data-i18n="phase4Title">Global edge delivery</span>
+                <span class="craft-step-body" data-i18n="phase4Body">Static assets, security headers, and smart cache rules served globally through Cloudflare Pages.</span>
+              </button>
+            </li>
+          </ol>
+
+          <div class="craft-stage-column">
+            <div class="craft-preview" id="craft-preview" data-phase="structure">
+              <div class="preview-browser-bar" aria-hidden="true">
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+                <span class="preview-url">tiennp.pages.dev</span>
+              </div>
+
+              <div class="preview-body">
+                <div class="preview-wire preview-hero-block">
+                  <div class="preview-line-lg" data-i18n="previewHeadline">Interfaces built to delight</div>
+                  <div class="preview-line-sm" data-i18n="previewSub">Clean hierarchy before effects.</div>
+                </div>
+
+                <div class="preview-grid">
+                  <div class="preview-tile tile-a">
+                    <span class="preview-tile-title" data-i18n="previewCard1Title">Responsive layout</span>
+                    <span class="preview-tile-sub" data-i18n="previewCard1Sub">Fluid from phone to wide display</span>
+                  </div>
+                  <div class="preview-tile tile-b">
+                    <span class="preview-tile-title" data-i18n="previewCard2Title">Fast paint</span>
+                    <span class="preview-tile-sub" data-i18n="previewCard2Sub">Zero framework overhead</span>
+                  </div>
+                </div>
+
+                <div class="preview-edge-bar" aria-hidden="true">
+                  <span class="edge-route">Browser</span>
+                  <span class="edge-pulse"></span>
+                  <span class="edge-route">Cloudflare Edge</span>
+                  <span class="edge-pulse delay"></span>
+                  <span class="edge-route">Cache Hit</span>
+                </div>
+
+                <p class="preview-status" id="preview-status" data-i18n="phase1Status">Stage focus: landmark outline and tab order</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stack-section" id="stack">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-heading" data-i18n="stackHeading">Tools behind the work</h2>
+          <p class="section-copy" data-i18n="stackCopy">
+            Public technical focus areas spanning frontend engineering, edge platforms, mobile bridges, and automated browser checks.
+          </p>
+        </div>
+
+        <div class="stack-layout">
+          <div class="stack-list">
+            <article class="stack-row is-highlighted" data-stack-domain="frontend" tabindex="0">
+              <h3 class="stack-title" data-i18n="stack1Title">Frontend and motion</h3>
+              <p class="stack-desc" data-i18n="stack1Desc">
+                React, Next.js, TypeScript, Tailwind CSS, Vite, Framer Motion, Base UI, accessible component systems, Canvas physics, and bilingual i18n interfaces.
+              </p>
+            </article>
+
+            <article class="stack-row" data-stack-domain="edge" tabindex="0">
+              <h3 class="stack-title" data-i18n="stack2Title">Edge, cloud, and data</h3>
+              <p class="stack-desc" data-i18n="stack2Desc">
+                Cloudflare Pages and Workers, OpenNext adapters, Supabase, Firebase, Drizzle ORM, Better Auth, and strict Zod schema validation.
+              </p>
+            </article>
+
+            <article class="stack-row" data-stack-domain="mobile" tabindex="0">
+              <h3 class="stack-title" data-i18n="stack3Title">Mobile and open source</h3>
+              <p class="stack-desc" data-i18n="stack3Desc">
+                Cross-platform apps with Capacitor, CLI developer tooling, and open-source Android Gradle compatibility fixes contributed to capacitor-community/fcm.
+              </p>
+            </article>
+
+            <article class="stack-row" data-stack-domain="quality" tabindex="0">
+              <h3 class="stack-title" data-i18n="stack4Title">Quality and performance</h3>
+              <p class="stack-desc" data-i18n="stack4Desc">
+                Playwright end-to-end checks, Vitest, strict TypeScript configs, Core Web Vitals budgets, and GPU-composited animation loops.
+              </p>
+            </article>
+          </div>
+
+          <div class="stack-diagram-wrap">
+            <svg class="arch-svg" viewBox="0 0 420 420" role="img" aria-label="Interactive architecture flow connecting frontend, mobile, edge, and quality layers">
+              <path d="M 118 112 C 195 112, 225 112, 302 112" class="arch-wire" data-wire="frontend edge"/>
+              <path d="M 118 112 C 118 190, 118 228, 118 308" class="arch-wire" data-wire="frontend mobile"/>
+              <path d="M 302 112 C 302 190, 302 228, 302 308" class="arch-wire" data-wire="edge quality"/>
+              <path d="M 118 308 C 195 308, 225 308, 302 308" class="arch-wire" data-wire="mobile quality"/>
+              <path d="M 118 112 L 302 308" class="arch-wire arch-wire-diag" data-wire="frontend quality"/>
+
+              <g class="arch-node is-active" data-node="frontend">
+                <rect x="24" y="54" width="172" height="116" rx="22" class="arch-box"/>
+                <text x="110" y="106" text-anchor="middle" class="arch-label" data-i18n="nodeFrontend">Frontend</text>
+                <text x="110" y="132" text-anchor="middle" class="arch-sub">React · TS · Motion</text>
+              </g>
+
+              <g class="arch-node" data-node="edge">
+                <rect x="224" y="54" width="172" height="116" rx="22" class="arch-box"/>
+                <text x="310" y="106" text-anchor="middle" class="arch-label" data-i18n="nodeEdge">Edge &amp; Data</text>
+                <text x="310" y="132" text-anchor="middle" class="arch-sub">Cloudflare · Drizzle</text>
+              </g>
+
+              <g class="arch-node" data-node="mobile">
+                <rect x="24" y="250" width="172" height="116" rx="22" class="arch-box"/>
+                <text x="110" y="302" text-anchor="middle" class="arch-label" data-i18n="nodeMobile">Mobile &amp; OSS</text>
+                <text x="110" y="328" text-anchor="middle" class="arch-sub">Capacitor · CLI</text>
+              </g>
+
+              <g class="arch-node" data-node="quality">
+                <rect x="224" y="250" width="172" height="116" rx="22" class="arch-box"/>
+                <text x="310" y="302" text-anchor="middle" class="arch-label" data-i18n="nodeQuality">Quality</text>
+                <text x="310" y="328" text-anchor="middle" class="arch-sub">Playwright · Vitest</text>
+              </g>
+            </svg>
+            <p class="field-note diagram-note" data-i18n="diagramHint">Hover or focus any row to highlight how the layers connect.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="finale-section" id="connect">
+      <div class="container finale-inner">
+        <div class="finale-copy">
+          <h2 class="finale-heading" data-i18n="finaleHeading">More experiments live on GitHub</h2>
+          <p class="finale-text" data-i18n="finaleCopy">
+            This public site stays lean and static while new frontend sketches and open-source fixes ship regularly.
+          </p>
+        </div>
+
+        <div class="finale-actions">
+          <a class="cta-finale" href="https://github.com/tiennp-dev" target="_blank" rel="noopener noreferrer" data-i18n="finaleCta">Visit GitHub profile</a>
+
+          <div class="confetti-control">
+            <span id="confetti-lbl" data-i18n="confettiLabel">Confetti burst mode</span>
+            <button type="button" class="toggle-pill" id="confetti-switch" role="switch" aria-checked="false" aria-labelledby="confetti-lbl">
+              <span class="toggle-pill-thumb" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">tiennp.pages.dev</p>
+      <p class="footer-note" data-i18n="footerNote">Static HTML, CSS, and vanilla JavaScript. Zero tracking, zero runtime bloat.</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
